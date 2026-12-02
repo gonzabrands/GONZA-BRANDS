@@ -20,6 +20,7 @@ async function notify(userId: string, body: string) {
 }
 
 export async function GET() {
+  if (!process.env.DATABASE_URL) return error("Workspace setup is temporarily unavailable.", 503);
   const auth = await getSignedInUser();
   if (!auth) return error("Please sign in.", 401);
   const me = await one("SELECT * FROM users WHERE id=$1", auth.userId);
@@ -40,6 +41,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!process.env.DATABASE_URL) return error("Workspace setup is temporarily unavailable.", 503);
   const auth = await getSignedInUser();
   if (!auth) return error("Please sign in.", 401);
   const mediaType = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
