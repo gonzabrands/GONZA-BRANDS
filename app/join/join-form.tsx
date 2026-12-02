@@ -95,6 +95,7 @@ export default function JoinForm({ initialMode = "signup", initialRole, signedIn
         </div>
         {error && <p className="form-notice" role="alert">{error}</p>}
         {message && <p className="form-notice" role="status">{message}</p>}
+        {mode === "signin" && <Link href="/forgot-password" className="button ghost wide">Forgot password?</Link>}
         <button className="button primary wide" disabled={(mode === "signup" && !role) || busy}>{busy ? "Please wait…" : mode === "signup" ? "Create account" : "Sign in"} <ArrowRight size={17}/></button>
       </form>}
       {canSignIn && <form action={continueWithGoogle}>
